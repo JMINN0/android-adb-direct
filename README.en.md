@@ -1,4 +1,4 @@
-# dsh-go-plugin-adb
+# android-adb-direct
 
 Give an agent a real adb shell **from inside the phone**. This is not "PC connects to phone" — it is "the agent lives in this phone and connects to itself".
 
@@ -108,8 +108,8 @@ adb version
 **Option A — a local directory** (what you want after cloning from GitHub)
 
 ```bash
-git clone https://github.com/JMINN0/dsh-go-plugin-adb.git
-cd dsh-go-plugin-adb
+git clone https://github.com/JMINN0/android-adb-direct.git
+cd android-adb-direct
 dsh plugin --profile web add .
 ```
 
@@ -118,7 +118,7 @@ The `.` means "the current directory". **You must be inside the repository direc
 **Option B — a published package name** (if published to an npm registry)
 
 ```bash
-dsh plugin --profile web add dsh-go-plugin-adb
+dsh plugin --profile web add android-adb-direct
 ```
 
 **Which one?** This package is **not published to npm** — it only lives in the GitHub repo. So:
@@ -159,7 +159,7 @@ python3 -c "
 import json
 d=json.load(open('$HOME/.dsh/profiles/web/package.json'))
 print([b for b in d['dsh']['profile']['bundles'] if 'adb' in b])"
-# expected: ['dsh-go-plugin-adb']
+# expected: ['android-adb-direct']
 
 # 2. did the engine load it? (no 'apply failed' means good)
 grep -i "apply failed" ~/.dsh/dsh-app/diagnostics.md 2>/dev/null | grep adb || echo "no load errors ✅"
@@ -500,7 +500,7 @@ sh / su / busybox / full shell syntax        run arbitrary scripts
 
 ```bash
 # 1. remove from the profile
-dsh plugin --profile web remove dsh-go-plugin-adb
+dsh plugin --profile web remove android-adb-direct
 
 # 2. restart the engine (app → Settings → Engine → Restart)
 ```

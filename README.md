@@ -1,4 +1,4 @@
-# dsh-go-plugin-adb
+# android-adb-direct
 
 在**手机内部**给 Agent 一个真实的 adb shell。不是"电脑连手机"，是"Agent 住在这台手机里，连自己"。
 
@@ -121,8 +121,8 @@ adb version
 **方式 A：本地目录**（从 GitHub 克隆下来的人用这个）
 
 ```bash
-git clone https://github.com/JMINN0/dsh-go-plugin-adb.git
-cd dsh-go-plugin-adb
+git clone https://github.com/JMINN0/android-adb-direct.git
+cd android-adb-direct
 dsh plugin --profile web add .
 ```
 
@@ -131,7 +131,7 @@ dsh plugin --profile web add .
 **方式 B：已发布的包名**（如果这个包已经发到 npm registry）
 
 ```bash
-dsh plugin --profile web add dsh-go-plugin-adb
+dsh plugin --profile web add android-adb-direct
 ```
 
 **该选哪个？** 这个包目前**没有发布到 npm registry**，只存在于 GitHub 仓库。所以：
@@ -174,7 +174,7 @@ python3 -c "
 import json
 d=json.load(open('$HOME/.dsh/profiles/web/package.json'))
 print([b for b in d['dsh']['profile']['bundles'] if 'adb' in b])"
-# 期望输出：['dsh-go-plugin-adb']
+# 期望输出：['android-adb-direct']
 
 # ② 引擎有没有加载成功（没有 apply failed 就是好的）
 grep -i "apply failed" ~/.dsh/dsh-app/diagnostics.md 2>/dev/null | grep adb || echo "没有加载错误 ✅"
@@ -597,7 +597,7 @@ sh / su / busybox / 各种 shell 语法          执行任意脚本
 
 ```bash
 # 1. 从 profile 移除
-dsh plugin --profile web remove dsh-go-plugin-adb
+dsh plugin --profile web remove android-adb-direct
 
 # 2. 重启引擎（App：设置 → 引擎 → 重启）
 ```

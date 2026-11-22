@@ -1,9 +1,9 @@
 {
-  "name": "dsh-go-plugin-adb",
+  "name": "android-adb-direct",
   "description": "adbd over loopback: on-device uid 2000 shell for the agent.",
-  "version": "2026.1105.1908",
+  "version": "0.2.0",
   "entry": {
-    "name": "dsh-go-plugin-adb",
+    "name": "android-adb-direct",
     "inject": [
       "tools"
     ]

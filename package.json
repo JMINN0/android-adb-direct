@@ -1,6 +1,6 @@
 {
-  "name": "dsh-go-plugin-adb",
-  "version": "2026.1105.1908",
+  "name": "android-adb-direct",
+  "version": "0.2.0",
   "description": "Direct adb from inside the phone: the agent talks to this device's own adbd over loopback (127.0.0.1:5555), so it keeps working with Wi-Fi off. uid 2000 shell — pm install, am start, logcat, dumpsys, screencap.",
   "keywords": [
     "dsh",
@@ -54,12 +54,12 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/JMINN0/dsh-go-plugin-adb.git"
+    "url": "https://github.com/JMINN0/android-adb-direct.git"
   },
   "bugs": {
-    "url": "https://github.com/JMINN0/dsh-go-plugin-adb/issues"
+    "url": "https://github.com/JMINN0/android-adb-direct/issues"
   },
-  "homepage": "https://github.com/JMINN0/dsh-go-plugin-adb#readme",
+  "homepage": "https://github.com/JMINN0/android-adb-direct#readme",
   "scripts": {
     "test": "node test/contracts.mjs && node test/stability.mjs",
     "test:contracts": "node test/contracts.mjs",
