@@ -6,7 +6,7 @@
 
 | 项目 | 值 |
 |---|---|
-| 版本 | 2026.1105.1908（年.月日.时分，看到这个号就知道是哪天哪一刻发的版） |
+| 版本 | 0.2.0（npm `latest`） |
 | 验证环境 | nubia REDMAGIC NX809J / Android 16 (SDK 36) / adb 34.0.4 |
 | 工具数 | 6 |
 | 需要 root | **不需要** |
@@ -118,7 +118,13 @@ adb version
 
 `dsh plugin add` 接受**两种**目标：
 
-**方式 A：本地目录**（从 GitHub 克隆下来的人用这个）
+**方式 A：npm 上已发布的包名（推荐，不用克隆）**
+
+```bash
+dsh plugin --profile web add android-adb-direct     # 当前 0.2.0
+```
+
+**方式 B：本地目录**（要改源码、或离线环境用这个）
 
 ```bash
 git clone https://github.com/JMINN0/android-adb-direct.git
@@ -128,22 +134,17 @@ dsh plugin --profile web add .
 
 注意 `add` 后面那个 `.` 表示"当前目录"。**必须先进到仓库目录再执行**，否则会报找不到包。
 
-**方式 B：已发布的包名**（如果这个包已经发到 npm registry）
+**该选哪个？** `android-adb-direct@0.2.0` **已经发布到 npm**（`dist-tags.latest` 就是 `0.2.0`），所以：
 
-```bash
-dsh plugin --profile web add android-adb-direct
-```
-
-**该选哪个？** 这个包目前**没有发布到 npm registry**，只存在于 GitHub 仓库。所以：
-
-- 从 GitHub 来的人 → 用**方式 A**（clone + `add .`）
-- 报 `package not found` → 说明你用了方式 B，改回方式 A
+- 只是要用 → 用**方式 A**，一条命令
+- 要改源码、或者装不到 registry → 用**方式 B**（clone + `add .`）
+- 报 `package not found` → 说明包名拼错了或 registry 不可达，见 4.1.1
 
 ### 4.1.1 如果 `add` 失败的常见原因
 
 | 报错 | 原因 | 解法 |
 |---|---|---|
-| `package not found` / 找不到包 | 用了包名但没发布到 registry | 改用方式 A |
+| `package not found` / 找不到包 | 包名拼错，或 registry 不可达 | 包名是 `android-adb-direct`；还是不行就改用方式 B（本地 clone） |
 | 找不到 `package.json` | 没 `cd` 进仓库目录 | `cd` 进去后 `add .` |
 | `ERR_MODULE_NOT_FOUND` | 目录不完整（比如只拷了部分文件） | 重新 clone |
 

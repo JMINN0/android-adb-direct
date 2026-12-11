@@ -6,7 +6,7 @@ English ｜ [中文](README.md)
 
 | Item | Value |
 |---|---|
-| Version | 2026.1105.1908 (year.monthday.hourminute — the number tells you exactly when it was built) |
+| Version | 0.2.0 (npm `latest`) |
 | Verified on | nubia REDMAGIC NX809J / Android 16 (SDK 36) / adb 34.0.4 |
 | Tools | 6 |
 | Root required | **No** |
@@ -105,7 +105,13 @@ adb version
 
 `dsh plugin add` accepts two kinds of target:
 
-**Option A — a local directory** (what you want after cloning from GitHub)
+**Option A — the published npm name (recommended, no clone needed)**
+
+```bash
+dsh plugin --profile web add android-adb-direct     # current 0.2.0
+```
+
+**Option B — a local directory** (to change the source, or offline)
 
 ```bash
 git clone https://github.com/JMINN0/android-adb-direct.git
@@ -115,22 +121,17 @@ dsh plugin --profile web add .
 
 The `.` means "the current directory". **You must be inside the repository directory**, or it reports that the package cannot be found.
 
-**Option B — a published package name** (if published to an npm registry)
+**Which one?** `android-adb-direct@0.2.0` **is published on npm** (`dist-tags.latest` is `0.2.0`), so:
 
-```bash
-dsh plugin --profile web add android-adb-direct
-```
-
-**Which one?** This package is **not published to npm** — it only lives in the GitHub repo. So:
-
-- coming from GitHub → use **Option A** (clone + `add .`)
-- got `package not found` → you used Option B; switch to Option A
+- just want to use it → **Option A**, one command
+- want to change the source, or the registry is unreachable → **Option B** (clone + `add .`)
+- got `package not found` → the package name is misspelled or the registry is unreachable, see 4.1.1
 
 ### 4.1.1 Common `add` failures
 
 | Error | Cause | Fix |
 |---|---|---|
-| `package not found` | used a name that is not published | use Option A |
+| `package not found` | name misspelled, or registry unreachable | the name is `android-adb-direct`; otherwise use Option B (local clone) |
 | no `package.json` found | not inside the repo directory | `cd` in, then `add .` |
 | `ERR_MODULE_NOT_FOUND` | incomplete directory (partial copy) | clone again |
 
